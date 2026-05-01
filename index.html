@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>KING MASOOM — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --fire: #FF4500;
+      --gold: #FFD700;
+      --dark: #0a0a0a;
+      --darker: #050505;
+      --glass: rgba(255,255,255,0.04);
+      --border: rgba(255,69,0,0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--darker);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      width: 18px; height: 18px;
+      background: var(--fire);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s;
+      mix-blend-mode: difference;
+    }
+    .cursor-trail {
+      width: 40px; height: 40px;
+      border: 2px solid var(--fire);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all 0.15s ease;
+      opacity: 0.5;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: rgba(5,5,5,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Black Ops One', cursive;
+      font-size: clamp(1.1rem, 4vw, 1.6rem);
+      color: var(--fire);
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px var(--fire);
+    }
+    .nav-links {
+      display: flex;
+      gap: clamp(12px, 5vw, 32px);
+      list-style: none;
+    }
+    .nav-links a {
+      color: #aaa;
+      text-decoration: none;
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+      letter-spacing: 2px;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+    .nav-links a:hover {
+      color: var(--fire);
+      text-shadow: 0 0 12px var(--fire);
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(255,69,0,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(255,215,0,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 80%, rgba(255,69,0,0.1) 0%, transparent 50%);
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,69,0,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,69,0,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove {
+      from { transform: translateY(0); }
+      to { transform: translateY(60px); }
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      z-index: 2;
+      padding: 0 20px;
+    }
+
+    .hero-tag {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 0.9rem;
+      letter-spacing: 8px;
+      color: var(--fire);
+      margin-bottom: 16px;
+      animation: fadeInDown 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-name {
+      font-family: 'Black Ops One', cursive;
+      font-size: clamp(3rem, 15vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #fff 30%, var(--fire) 70%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 0.8s ease 0.2s forwards;
+      opacity: 0;
+      text-shadow: none;
+      filter: drop-shadow(0 0 40px rgba(255,69,0,0.4));
+    }
+
+    .hero-sub {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(1rem, 4vw, 2rem);
+      letter-spacing: clamp(4px, 2vw, 10px);
+      color: rgba(255,255,255,0.5);
+      margin-top: 12px;
+      animation: fadeInUp 0.8s ease 0.4s forwards;
+      opacity: 0;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 36px;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease 0.6s forwards;
+      opacity: 0;
+    }
+
+    .badge {
+      padding: clamp(6px, 2vw, 8px) clamp(14px, 4vw, 22px);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: clamp(1px, 1vw, 3px);
+      font-size: clamp(0.75rem, 2.5vw, 1rem);
+      color: var(--fire);
+      background: rgba(255,69,0,0.06);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .badge::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--fire);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+      z-index: -1;
+    }
+    .badge:hover {
+      color: #000;
+      border-color: var(--fire);
+    }
+    .badge:hover::before { transform: scaleX(1); }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.5;
+      animation: pulse 2s infinite;
+    }
+    .scroll-indicator span {
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: 4px;
+      font-size: 0.75rem;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--fire), transparent);
+    }
+    @keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:0.8} }
+
+    /* ABOUT */
+    #about {
+      padding: 100px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 0.85rem;
+      letter-spacing: 8px;
+      color: var(--fire);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Black Ops One', cursive;
+      font-size: clamp(2rem, 8vw, 5rem);
+      line-height: 1;
+      margin-bottom: clamp(20px, 5vw, 32px);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: clamp(0.95rem, 3vw, 1.15rem);
+      line-height: 1.8;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 16px;
+    }
+
+    .about-text p strong { color: var(--fire); font-weight: 700; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .stat-box {
+      padding: clamp(20px, 5vw, 28px) clamp(16px, 4vw, 24px);
+      border: 1px solid var(--border);
+      background: var(--glass);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .stat-box::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--fire);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+    .stat-box:hover::after { transform: scaleX(1); }
+    .stat-box:hover { border-color: var(--fire); background: rgba(255,69,0,0.05); }
+
+    .stat-num {
+      font-family: 'Black Ops One', cursive;
+      font-size: clamp(2rem, 7vw, 2.8rem);
+      color: var(--fire);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    /* GALLERY */
+    #gallery {
+      padding: 100px 40px;
+      background: linear-gradient(180deg, transparent, rgba(255,69,0,0.03), transparent);
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      background: #111;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      group: true;
+    }
+    .gallery-item:first-child {
+      grid-column: 1 / 3;
+      grid-row: 1;
+      aspect-ratio: 16/9;
+    }
+    .gallery-item:nth-child(2), .gallery-item:nth-child(3) {
+      aspect-ratio: 4/3;
+    }
+    .gallery-item:nth-child(4), .gallery-item:nth-child(5) {
+      aspect-ratio: 4/3;
+      grid-row: 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease, filter 0.4s;
+      filter: grayscale(20%) contrast(1.1);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+      filter: grayscale(0%) contrast(1.2);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(255,69,0,0.7) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-overlay-text {
+      font-family: 'Black Ops One', cursive;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      transform: translateY(20px);
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover .gallery-overlay-text { transform: translateY(0); }
+
+    .gallery-num {
+      position: absolute;
+      top: 16px; left: 16px;
+      font-family: 'Black Ops One', cursive;
+      font-size: 4rem;
+      color: rgba(255,69,0,0.15);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* SKILLS */
+    #skills {
+      padding: 100px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+
+    .skill-card {
+      padding: clamp(24px, 6vw, 36px) clamp(18px, 5vw, 28px);
+      border: 1px solid var(--border);
+      background: var(--glass);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s;
+    }
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--fire), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .skill-card:hover { border-color: var(--fire); transform: translateY(-6px); background: rgba(255,69,0,0.05); }
+    .skill-card:hover::before { transform: scaleX(1); }
+
+    .skill-icon {
+      font-size: clamp(2rem, 6vw, 2.5rem);
+      margin-bottom: 12px;
+    }
+    .skill-name {
+      font-family: 'Black Ops One', cursive;
+      font-size: clamp(1.1rem, 4vw, 1.3rem);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .skill-desc {
+      color: rgba(255,255,255,0.55);
+      font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+      line-height: 1.6;
+    }
+
+    .skill-bar-wrap {
+      margin-top: 16px;
+      height: 3px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .skill-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--fire), var(--gold));
+      border-radius: 2px;
+      transition: width 1.5s ease;
+    }
+
+    /* CONTACT */
+    #contact {
+      padding: 100px 40px;
+      text-align: center;
+      background: linear-gradient(180deg, transparent, rgba(255,69,0,0.05));
+    }
+
+    .contact-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact-big {
+      font-family: 'Black Ops One', cursive;
+      font-size: clamp(2.5rem, 12vw, 6rem);
+      line-height: 1;
+      margin-bottom: clamp(16px, 4vw, 24px);
+      background: linear-gradient(135deg, #fff, var(--fire));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .contact-sub {
+      color: rgba(255,255,255,0.5);
+      font-size: clamp(0.95rem, 3vw, 1.1rem);
+      margin-bottom: clamp(32px, 6vw, 48px);
+      line-height: 1.7;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      padding: clamp(14px, 4vw, 18px) clamp(32px, 8vw, 56px);
+      background: var(--fire);
+      color: #000;
+      font-family: 'Black Ops One', cursive;
+      font-size: clamp(0.95rem, 3vw, 1.2rem);
+      letter-spacing: clamp(1px, 1vw, 3px);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+    .contact-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s;
+      z-index: -1;
+    }
+    .contact-btn:hover { transform: translateY(-3px); box-shadow: 0 20px 50px rgba(255,69,0,0.4); }
+    .contact-btn:hover::after { transform: scaleX(1); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+    }
+    footer .logo-f {
+      font-family: 'Black Ops One', cursive;
+      color: var(--fire);
+      font-size: 1rem;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FIRE PARTICLES */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--fire);
+      animation: float linear infinite;
+      opacity: 0;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+    }
+
+    /* MOBILE */
+    @media(max-width: 768px) {
+      nav { padding: 12px 16px; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 0.8rem; letter-spacing: 1px; }
+      #hero { padding-top: 60px; }
+      #about, #skills, #gallery, #contact { padding: 60px 16px; }
+      .about-grid, .skills-grid { grid-template-columns: 1fr; gap: 30px; }
+      .gallery-grid { grid-template-columns: 1fr; gap: 12px; }
+      .gallery-item:first-child { grid-column: 1; }
+      .gallery-item { aspect-ratio: 4/3 !important; }
+      footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px 16px; }
+      body { cursor: auto; }
+      .cursor, .cursor-trail { display: none; }
+      .scroll-indicator { display: none; }
+      .hero-badges { gap: 10px; }
+      .stats-grid { gap: 12px; }
+    }
+
+    /* NOISE OVERLAY */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+      z-index: 1000;
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--fire), var(--gold));
+      margin: 20px 0 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- Fire Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">KING MASOOM</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="grid-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">▸ THE ONE AND ONLY ◂</div>
+      <div class="hero-name">KING<br>MASOOM</div>
+      <div class="hero-sub">Editor • Rider • Vibe Maker</div>
+      <div class="hero-badges">
+        <div class="badge">🎬 Video Editor</div>
+        <div class="badge">🏍️ Bike Rider</div>
+        <div class="badge">🔥 All Rounder</div>
+        <div class="badge">👑 The King</div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-label">▸ Who Is He</div>
+        <h2 class="section-title">THE<br>ORIGINAL<br>KING</h2>
+        <div class="divider"></div>
+        <p>
+          Bhai ek hi hai aur woh hai — <strong>KING MASOOM</strong>. Jab baaki log so rahe hote hain, yeh apni next move plan kar raha hota hai.
+        </p>
+        <p>
+          Video editing ho, bike riding ho, ya phir kisi bhi cheez mein — <strong>yeh banda hamesha top par rehta hai</strong>. Iska swag alag hi level ka hai.
+        </p>
+        <p>
+          All-rounder? Haan bhai. <strong>Sab kuch aata hai is bande ko</strong> — aur style ke saath aata hai.
+        </p>
+      </div>
+      <div class="stats-grid reveal">
+        <div class="stat-box">
+          <div class="stat-num">100+</div>
+          <div class="stat-label">Videos Edited</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">KM Ridden</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Original KING</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">🔥</div>
+          <div class="stat-label">Vibe Level MAX</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="gallery-header reveal">
+      <div class="section-label">▸ The Gallery</div>
+      <h2 class="section-title" style="font-family:'Black Ops One',cursive;font-size:clamp(2.5rem,6vw,4.5rem);">MY WORLD</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <span class="gallery-num">01</span>
+        <img src="1.jpeg" alt="King Masoom Photo 1" onerror="this.src='https://via.placeholder.com/800x450/1a1a1a/FF4500?text=KING+MASOOM+%231'"/>
+        <div class="gallery-overlay"><div class="gallery-overlay-text">THE MAIN MAN 🔥</div></div>
+      </div>
+      <div class="gallery-item">
+        <span class="gallery-num">02</span>
+        <img src="2.jpeg" alt="King Masoom Photo 2" onerror="this.src='https://via.placeholder.com/600x450/1a1a1a/FF4500?text=KING+MASOOM+%232'"/>
+        <div class="gallery-overlay"><div class="gallery-overlay-text">SWAGGED UP 👑</div></div>
+      </div>
+      <div class="gallery-item">
+        <span class="gallery-num">03</span>
+        <img src="3.jpeg" alt="King Masoom Photo 3" onerror="this.src='https://via.placeholder.com/600x450/1a1a1a/FF4500?text=KING+MASOOM+%233'"/>
+        <div class="gallery-overlay"><div class="gallery-overlay-text">EDITING BEAST 🎬</div></div>
+      </div>
+      <div class="gallery-item">
+        <span class="gallery-num">04</span>
+        <img src="4.jpeg" alt="King Masoom Photo 4" onerror="this.src='https://via.placeholder.com/600x450/1a1a1a/FF4500?text=KING+MASOOM+%234'"/>
+        <div class="gallery-overlay"><div class="gallery-overlay-text">RIDER BHAI 🏍️</div></div>
+      </div>
+      <div class="gallery-item">
+        <span class="gallery-num">05</span>
+        <img src="5.jpeg" alt="King Masoom Photo 5" onerror="this.src='https://via.placeholder.com/600x450/1a1a1a/FF4500?text=KING+MASOOM+%235'"/>
+        <div class="gallery-overlay"><div class="gallery-overlay-text">ALL ROUNDER 💯</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="reveal">
+      <div class="section-label">▸ What He Does</div>
+      <h2 class="section-title">SKILLS &<br>POWER</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">🎬</div>
+        <div class="skill-name">Video Editing</div>
+        <div class="skill-desc">Cuts, transitions, color grading — sab kuch bawal level ka. Yeh banda ek clip ko masterpiece bana deta hai.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🏍️</div>
+        <div class="skill-name">Bike Riding</div>
+        <div class="skill-desc">Road pe yeh raja hai. Har mod, har highway — machine aur insaan ek ho jaate hain is bande ke haath mein.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:98%"></div></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🔥</div>
+        <div class="skill-name">All Rounder</div>
+        <div class="skill-desc">Koi ek cheez nahi — har cheez mein top. Cricket, attitude, style — sab mein yeh number one hai.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:100%"></div></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">👑</div>
+        <div class="skill-name">Swag Level</div>
+        <div class="skill-desc">Jab yeh room mein enter karta hai, sab ki nazar is par rehti hai. Natural aura — kharidne se nahi milta.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:100%"></div></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🎯</div>
+        <div class="skill-name">Content Creator</div>
+        <div class="skill-desc">Content banana iska passion hai — sahi angle, sahi vibe, sahi delivery. Audience hamesha maangti rehti hai zyada.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">💪</div>
+        <div class="skill-name">Hustle Mode</div>
+        <div class="skill-desc">Raat ho ya din — yeh kaam karta rehta hai. Iske liye koi time zone nahi hota. Bas results chahiye.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:93%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo-f">KING MASOOM</div>
+    <div>© 2026 — ALL RIGHTS RESERVED</div>
+    <div>MADE BY SAMEER</div>
+  </footer>
+
+  <script>
+    // Custom Cursor
+    const cursor = document.getElementById('cursor');
+    const trail = document.getElementById('cursorTrail');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      setTimeout(() => {
+        trail.style.left = e.clientX + 'px';
+        trail.style.top = e.clientY + 'px';
+      }, 80);
+    });
+
+    // Fire Particles
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (Math.random() * 8 + 5) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.width = p.style.height = (Math.random() * 4 + 1) + 'px';
+      p.style.background = Math.random() > 0.5 ? '#FF4500' : '#FFD700';
+      particlesContainer.appendChild(p);
+    }
+
+    // Scroll Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
